@@ -1,6 +1,6 @@
 {
   "name": "Data and AI blog",
   "headline": "Data pipelines, AI systems and the architecture that joins them",
-  "author": "Sid",
+  "author": "Siddhartha Lakkimsetti",
   "about": "Notes on building data platforms and putting AI to work in them: pipelines, architectures for specific use cases, and automations built with services such as AWS and Claude."
 }
