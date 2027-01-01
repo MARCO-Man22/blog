@@ -44,4 +44,15 @@ code{font:.76em/1.5 Monaco,Menlo,Consolas,monospace;overflow-wrap:anywhere}
 @media(prefers-color-scheme:dark){.flow{filter:invert(1) hue-rotate(180deg)}}
 .hljs-keyword,.hljs-built_in,.hljs-literal{font-weight:700}.hljs-string{color:light-dark(#8a3b12,#e8a87c)}.hljs-attr{color:inherit}.hljs-number{color:var(--link)}.hljs-comment{color:var(--soft);font-style:italic}
 @media(max-width:680px){.item,#about .wrap>div{grid-template-columns:minmax(0,1fr)}.item{padding-block:24px 26px}.item .meta{grid-row:1;padding:0}.meta b{display:inline;margin-right:10px}#q{width:100%;border-top:1px solid var(--rule)}}
+.plate{display:block;width:100%;height:auto;overflow:visible;--t:light-dark(#fff,#000);--l:light-dark(#f0f0f2,#1a1a1c);--r:light-dark(#dcdce1,#2f2f33)}
+.plate path,.plate circle,.plate ellipse{stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.plate .t{fill:var(--t)}.plate .l{fill:var(--l)}.plate .r{fill:var(--r)}.plate .n{stroke:none}.plate .k{fill:var(--ink)}.plate .k2{stroke-width:2.6}.plate .g{stroke-width:5;stroke-linecap:butt}
+.plate .w{stroke:var(--bg);stroke-width:2.2}.plate .f{stroke-width:1.1}.plate .d,.plate .d0{stroke-width:1.5;stroke-dasharray:1 6}.plate .sh{fill:light-dark(#0000000f,#ffffff12);stroke:none}
+.plate .s{fill:light-dark(#4d9be6,#4da3ff)}.plate .s2{fill:light-dark(#0066cc,#1a7fe0)}.plate .s3{fill:light-dark(#004f9e,#0a5cad)}
+.plate text{font:italic 23px var(--serif);fill:var(--ink)}
+.go{animation:go 3.6s linear infinite}@keyframes go{to{transform:translate(var(--x),var(--y))}}@media(prefers-reduced-motion:reduce){.go{animation:none}}
+.opening{padding-bottom:clamp(48px,8vw,96px)}.opening .plate{max-width:940px;margin:auto}
+.plates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;padding-top:clamp(40px,7vw,90px);align-items:end}
+.plates figure{margin:0}.plates .plate{height:270px}.plates figcaption{border-top:1px solid var(--ink);margin-top:26px;padding-top:14px;font-size:19px;line-height:1.38;color:var(--soft);min-height:150px}.plates h2{font-size:27px;color:var(--ink);margin-bottom:6px}
+@media(max-width:800px){.plates{grid-template-columns:minmax(0,1fr);gap:40px}.plates figcaption{min-height:0}.plate text{font-size:36px}.plates .plate{height:250px}}
 .btn{display:inline-flex;align-items:center;min-height:44px}

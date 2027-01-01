@@ -37,10 +37,11 @@ for (const file of fs.readdirSync('articles').filter(f => f.endsWith('.md')).sor
 }
 articles.sort((a, b) => b.date.localeCompare(a.date));
 
-const page = ({title, desc, link, body, type = 'website', extra = ''}) => `<!DOCTYPE html>
+const preview = topic => ({AI: 'preview-ai', Automation: 'preview-automation', Architecture: 'preview-architecture'})[topic] || 'preview';
+const page = ({title, desc, link, body, type = 'website', extra = '', topic}) => `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${link}">
-<meta property="og:type" content="${type}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${link}"><meta property="og:site_name" content="${esc(site.name)}"><meta property="og:image" content="${url}/assets/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">${extra}
+<meta property="og:type" content="${type}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${link}"><meta property="og:site_name" content="${esc(site.name)}"><meta property="og:image" content="${url}/assets/${preview(topic)}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">${extra}
 <link rel="alternate" type="application/rss+xml" title="${esc(site.name)}" href="${url}/feed.xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap"><link rel="stylesheet" href="${base}assets/style.css">
 </head><body><header><div class="wrap"><a id="brand" href="${base}">${esc(site.name)}</a><a class="nav" href="${base}#about">About</a><a class="nav" href="${base}feed.xml">RSS</a></div></header>
@@ -51,12 +52,13 @@ fs.rmSync('dist', {recursive: true, force: true});
 fs.cpSync('assets', 'dist/assets', {recursive: true});
 const topics = [...new Set(articles.map(a => a.category))];
 const list = articles.map(a => `<a class="item" data-topic="${esc(a.category)}" data-text="${esc(a.text)}" href="${base}articles/${a.slug}/"><div><h2>${esc(a.title)}</h2><p>${esc(a.summary)}</p></div><div class="meta"><b>${esc(a.category)}</b>${nice(a.date)}</div></a>`).join('');
-write('index.html', page({title: site.name, desc: site.headline, link: url + '/', body: `<div class="wrap intro"><h1>${esc(site.headline)}</h1></div>
+write('index.html', page({title: site.name, desc: site.headline, link: url + '/', body: `<div class="wrap intro"><h1>${esc(site.headline)}</h1></div>${fs.readFileSync('figures/opening.html', 'utf8')}
 <div class="wrap">${articles.length ? `<div class="tools"><div class="chips">${['All', ...topics].map((t, i) => `<button data-t="${esc(t)}" aria-pressed="${!i}">${esc(t)}</button>`).join('')}</div><input id="q" type="search" placeholder="Search articles" aria-label="Search articles"></div>${list}<p id="none" class="empty" hidden>Nothing matches. Try another word or topic.</p>` : '<div class="empty"><h2>First article coming soon</h2></div>'}</div>
+${fs.readFileSync('figures/plates.html', 'utf8')}
 <section id="about"><div class="wrap"><div><h2>About</h2><p>${esc(site.about)}</p></div></div></section>
 <script>{const q=document.getElementById('q'),b=[...document.querySelectorAll('[data-t]')];let t='All';const go=()=>{let n=0;for(const i of document.querySelectorAll('.item')){i.hidden=!((t==='All'||i.dataset.topic===t)&&i.dataset.text.includes(q.value.trim().toLowerCase()));n+=!i.hidden}document.getElementById('none').hidden=n>0};if(q){q.oninput=go;b.forEach(x=>x.onclick=()=>{t=x.dataset.t;b.forEach(y=>y.setAttribute('aria-pressed',y===x));go()})}}</script>`}));
 
-for (const a of articles) write(`articles/${a.slug}/index.html`, page({title: a.title, desc: a.summary, link: a.url, type: 'article',
+for (const a of articles) write(`articles/${a.slug}/index.html`, page({title: a.title, desc: a.summary, link: a.url, type: 'article', topic: a.category,
   extra: `<meta property="article:published_time" content="${a.date}"><meta name="author" content="${esc(site.author)}">`,
   body: `<article><a href="${base}">All articles</a><h1>${esc(a.title)}</h1><p class="lede">${esc(a.summary)}</p><div class="by"><span>${esc(site.author)}</span><span>${nice(a.date)}</span><span>${esc(a.category)}</span></div><div class="prose">${a.html}</div>
 <p style="margin-top:40px"><a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(a.url)}">Share on LinkedIn</a></p></article>${a.html.includes('class="mermaid"') ? `
